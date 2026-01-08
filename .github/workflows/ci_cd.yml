@@ -1,0 +1,45 @@
+name: CI/CD
+
+# 触发条件
+on:
+  push:
+    branches: [main]
+
+jobs:
+  test:                   # CI 阶段
+    runs-on: ubuntu-latest
+    steps:
+      - name: 拉取代码
+        uses: actions/checkout@v3
+
+      - name: 安装 Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+
+      - name: 安装依赖
+        run: pip install -r requirements.txt
+
+      - name: 运行单元测试
+        run: pytest test_strategy.py
+
+  deploy:                 # CD 阶段
+    needs: test           # 依赖 CI 阶段必须通过
+    runs-on: ubuntu-latest
+    steps:
+      - name: 拉取代码
+        uses: actions/checkout@v3
+
+      - name: 安装 Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+
+      - name: 安装依赖
+        run: pip install -r requirements.txt
+
+      - name: 全量回测
+        run: python strategy.py  # 假设 strategy.py 可以生成报告
+
+      - name: 部署策略
+        run: echo "部署到服务器 / 云环境"  # 简化示例
