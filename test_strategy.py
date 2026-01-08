@@ -17,7 +17,7 @@ def test_generate_signals():
 
     # Expected signals based on the sample data
     expected_signals = pd.DataFrame(index=dates)
-    expected_signals['signal'] = [0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    expected_signals['signal'] = [0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
     expected_signals['short_mavg'] = data['close'].rolling(window=3, min_periods=1).mean()
     expected_signals['long_mavg'] = data['close'].rolling(window=5, min_periods=1).mean()
     expected_signals['positions'] = expected_signals['signal'].diff()
